@@ -1,0 +1,77 @@
+people_list = [{'name': 'tamil', 'age': '30', 'gender': 'male', 'location': 'chennai'},
+{'name': 'kavi', 'age': '4', 'gender': 'female', 'location': 'kallakurichi'}
+]
+
+locations = set()
+
+helpline_data = {
+    "chennai": "044-23456789",
+    "trichy": "0431-2456789",
+    "madurai": "0452-2567890"
+}
+
+emergency_numbers = ("100", "112","108","1098")
+
+def add_person():
+    name = input("Enter name (or unknown): ")
+    age = input("Enter approx age: ")
+    gender = input("Enter gender: ")
+    place = input("Enter location: ").lower()
+    
+    locations.add(place)
+
+    if place in helpline_data:
+        nearby_help = helpline_data[place]
+    else:
+        nearby_help = "1234567890"
+
+    person = {
+        "name": name,
+        "age": age,
+        "gender": gender,
+        "location": place
+    }
+
+    people_list.append(person)
+
+   
+
+    print("\n🚨 RESCUE ALERT 🚨")
+    print("Person found at:", place)
+    print("Sending alert to Rescue Team...")
+
+    print("Nearby Helpline:", nearby_help)
+
+    print("Emergency Numbers:", emergency_numbers)
+
+
+def show_all():
+    print("\n📋 All Records:")
+    for p in people_list:
+        print(p)
+
+
+def show_locations():
+    print("\n📍 Unique Locations:")
+    for loc in locations:
+        print(loc)
+
+while True:
+    print("\nType: add / all / locations / stop")
+    choice = input("Enter choice: ").lower()
+
+    if choice == "add":
+        add_person()
+
+    elif choice == "all":
+        show_all()
+
+    elif choice == "locations":
+        show_locations()
+
+    elif choice == "stop":
+        print("System stopped")
+        break
+
+    else:
+        print("Invalid input")
